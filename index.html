@@ -198,6 +198,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 .settings-head{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 16px;border-bottom:1px solid var(--border)}
 .settings-head-title{font-size:15px;font-weight:700;letter-spacing:-.2px}
 .settings-close{background:none;border:none;color:var(--t3);font-size:22px;cursor:pointer;padding:0 4px;line-height:1;transition:color .12s}
+/* Sub-page system */
+.sp-page{display:none;flex-direction:column;height:100%}
+.sp-page.active{display:flex}
+.sp-back{display:flex;align-items:center;gap:6px;font-family:var(--font);font-size:13px;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;padding:0}
+.sp-back svg{flex-shrink:0}
+.settings-menu-item{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:opacity .12s}
+.settings-menu-item:last-child{border-bottom:none}
+.settings-menu-item:hover{opacity:.7}
+.settings-menu-item .settings-label{font-size:14px;font-weight:500;color:var(--t1)}
+
 .settings-close:hover{color:var(--t1)}
 .settings-body{flex:1;overflow-y:auto;padding:16px 20px}
 .settings-section{margin-bottom:20px}
@@ -382,8 +392,8 @@ body.theme-dark{
   <button class="bntab active" id="bn-dashboard" onclick="nav('dashboard',null);setBnActive('dashboard')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</button>
   <button class="bntab" id="bn-spese" onclick="nav('spese',null);setBnActive('spese')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>Spese</button>
   <button class="bntab" id="bn-bilancio" onclick="nav('bilancio',null);setBnActive('bilancio')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Bilancio</button>
-  <button class="bntab" id="bn-tenore" onclick="nav('tenore',null);setBnActive('tenore')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Tenore</button>
   <button class="bntab" id="bn-risparmi" onclick="nav('risparmi',null);setBnActive('risparmi')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Risparmi</button>
+  <button class="bntab" id="bn-menu" onclick="openSettings();setBnActive('menu')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>Menu</button>
 </nav>
 
 <script>
@@ -992,22 +1002,34 @@ function addSpesa(){
 // ── SETTINGS ──────────────────────────────────────────────────────────────────
 function openSettings(){
   document.getElementById('settings-overlay').classList.add('open');
+  // Always show main page first
+  spShow('main');
   // Sync user name
   const user=firebase.auth().currentUser;
   const el=document.getElementById('settings-user-name');
   if(el&&user)el.textContent=user.displayName||user.email;
-  // Sync theme toggle
-  const theme=localStorage.getItem('theme')||'auto';
-  const tl=document.getElementById('toggle-light');
-  if(tl){const isLight=theme==='light'||(theme==='auto'&&window.matchMedia('(prefers-color-scheme: light)').matches);tl.classList.toggle('on',isLight);}
-  const lbl=document.getElementById('theme-label');
-  if(lbl)lbl.textContent=theme==='auto'?'Automatico':theme==='light'?'Chiara':'Scura';
-  // Sync font size
-  const fs=localStorage.getItem('fontSize')||'md';
-  ['sm','md','lg'].forEach(s=>{const b=document.getElementById('sz-'+s);if(b)b.classList.toggle('active',s===fs);});
-  // Render quote mensili
-  renderSettingsQuota();
 }
+
+function spShow(id){
+  document.querySelectorAll('.sp-page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('sp-'+id);
+  if(el)el.classList.add('active');
+  // Lazy render on open
+  if(id==='aspetto'){
+    const theme=localStorage.getItem('theme')||'auto';
+    const tl=document.getElementById('toggle-light');
+    if(tl){const isLight=theme==='light'||(theme==='auto'&&window.matchMedia('(prefers-color-scheme: light)').matches);tl.classList.toggle('on',isLight);}
+    const lbl=document.getElementById('theme-label');
+    if(lbl)lbl.textContent=theme==='auto'?'Automatico':theme==='light'?'Chiara':'Scura';
+    const fs=localStorage.getItem('fontSize')||'md';
+    ['sm','md','lg'].forEach(s=>{const b=document.getElementById('sz-'+s);if(b)b.classList.toggle('active',s===fs);});
+  }
+  if(id==='tenore'){renderSettingsTenore();}
+  if(id==='quote'){renderSettingsQuota();}
+}
+
+function spOpen(id){spShow(id);}
+function spBack(){spShow('main');}
 function closeSettings(){document.getElementById('settings-overlay').classList.remove('open')}
 function closeSettingsOnBg(e){if(e.target===document.getElementById('settings-overlay'))closeSettings()}
 
@@ -1182,25 +1204,64 @@ auth.onAuthStateChanged(user=>{
 });
 </script>
 
-<!-- GEAR BUTTON -->
-<button class="gear-btn" onclick="openSettings()" title="Impostazioni">
-  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="3"/>
-    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+<!-- HAMBURGER BUTTON -->
+<button class="gear-btn" onclick="openSettings()" title="Menu">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <line x1="3" y1="12" x2="21" y2="12"/>
+    <line x1="3" y1="18" x2="21" y2="18"/>
   </svg>
 </button>
 
 <!-- SETTINGS DRAWER -->
 <div class="settings-overlay" id="settings-overlay" onclick="closeSettingsOnBg(event)">
   <div class="settings-drawer">
-    <div class="settings-head">
-      <span class="settings-head-title">Impostazioni</span>
-      <button class="settings-close" onclick="closeSettings()">&times;</button>
-    </div>
-    <div class="settings-body">
+    <!-- MAIN MENU PAGE -->
+    <div id="sp-main" class="sp-page active">
+      <div class="settings-head">
+        <span class="settings-head-title">Menu</span>
+        <button class="settings-close" onclick="closeSettings()">&times;</button>
+      </div>
+      <div class="settings-body">
 
-      <div class="settings-section">
-        <div class="settings-section-title">Aspetto</div>
+        <div class="settings-section">
+          <div class="settings-section-title">Impostazioni</div>
+          <div class="settings-menu-item" onclick="spOpen('aspetto')">
+            <div class="settings-label">Aspetto</div>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <div class="settings-menu-item" onclick="spOpen('tenore')">
+            <div class="settings-label">Tenore di vita</div>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <div class="settings-menu-item" onclick="spOpen('quote')">
+            <div class="settings-label">Quote mensili</div>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Account</div>
+          <div class="settings-row">
+            <div><div class="settings-label" id="settings-user-name">–</div><div class="settings-sublabel">Account Google</div></div>
+            <button class="btn btn-secondary btn-sm" onclick="signOutUser()">Esci</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SUB PAGE: ASPETTO -->
+    <div id="sp-aspetto" class="sp-page">
+      <div class="settings-head">
+        <button class="sp-back" onclick="spBack()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          Menu
+        </button>
+        <button class="settings-close" onclick="closeSettings()">&times;</button>
+      </div>
+      <div class="settings-body">
+        <div class="settings-section-title" style="padding:0 0 10px">Aspetto</div>
         <div class="settings-row">
           <div><div class="settings-label">Tema</div><div class="settings-sublabel" id="theme-label">Automatico</div></div>
           <div class="toggle" id="toggle-light" onclick="toggleLight()"></div>
@@ -1214,21 +1275,45 @@ auth.onAuthStateChanged(user=>{
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="settings-section">
-        <div class="settings-section-title">Quote mensili</div>
-        <div id="settings-quota-content"></div>
+    <!-- SUB PAGE: TENORE -->
+    <div id="sp-tenore" class="sp-page">
+      <div class="settings-head">
+        <button class="sp-back" onclick="spBack()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          Menu
+        </button>
+        <button class="settings-close" onclick="closeSettings()">&times;</button>
       </div>
-
-      <div class="settings-section">
-        <div class="settings-section-title">Account</div>
-        <div class="settings-row">
-          <div><div class="settings-label" id="settings-user-name">–</div><div class="settings-sublabel">Account Google</div></div>
-          <button class="btn btn-secondary btn-sm" onclick="signOutUser()">Esci</button>
+      <div class="settings-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div class="settings-section-title">Tenore di vita</div>
+          <button class="btn btn-primary btn-sm" onclick="saveSettingsTenore()">Salva</button>
+        </div>
+        <div id="settings-tenore-editor"></div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13px;color:var(--t3)">Totale mensile</span>
+          <span style="font-size:16px;font-weight:700" id="settings-tdv-tot">–</span>
         </div>
       </div>
-
     </div>
+
+    <!-- SUB PAGE: QUOTE -->
+    <div id="sp-quote" class="sp-page">
+      <div class="settings-head">
+        <button class="sp-back" onclick="spBack()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          Menu
+        </button>
+        <button class="settings-close" onclick="closeSettings()">&times;</button>
+      </div>
+      <div class="settings-body">
+        <div class="settings-section-title" style="padding:0 0 14px">Quote mensili</div>
+        <div id="settings-quota-content"></div>
+      </div>
+    </div>
+
   </div>
 </div>
 
