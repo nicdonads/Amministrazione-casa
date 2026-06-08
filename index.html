@@ -339,7 +339,17 @@ const auth = firebase.auth();
 const DOC_REF = db.collection("budget").doc("casa2026");
 
 function signInGoogle(){
-  auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(e=>alert('Errore: '+e.message));
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt: 'select_account'});
+  auth.signInWithPopup(provider).catch(e=>{
+    console.error('Login error:', e);
+    // Fallback to redirect if popup blocked
+    if(e.code === 'auth/popup-blocked' || e.code === 'auth/popup-closed-by-user'){
+      auth.signInWithRedirect(provider);
+    } else {
+      alert('Errore login: '+e.message);
+    }
+  });
 }
 function signOutUser(){ auth.signOut(); }
 
@@ -920,14 +930,20 @@ function addSpesa(){
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
-// Handle redirect result first
-auth.getRedirectResult().catch(e=>console.error('Redirect error:',e));
+// Handle redirect result then check auth state
+auth.getRedirectResult().then(result=>{
+  if(result && result.user){
+    // Already handled by onAuthStateChanged below
+    console.log('Redirect login ok:', result.user.email);
+  }
+}).catch(e=>console.error('Redirect error:',e));
 
 auth.onAuthStateChanged(user=>{
   if(user){
     document.getElementById('auth-screen').style.display='none';
     document.getElementById('app-shell').style.display='grid';
-    const eu=document.getElementById('auth-user');if(eu)eu.textContent=user.displayName||user.email;
+    const eu=document.getElementById('auth-user');
+    if(eu)eu.textContent=user.displayName||user.email;
     loadInitial().then(()=>{renderDash();startRealtimeSync();});
   }else{
     document.getElementById('auth-screen').style.display='flex';
