@@ -219,22 +219,39 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 .gear-btn{position:fixed;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:var(--bg-card2);border:1px solid var(--border-mid);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:50;transition:all .15s}
 .gear-btn:hover{border-color:var(--border-hi);color:var(--t1)}
 @media(max-width:860px){.settings-drawer{width:85vw;max-width:320px}.gear-btn{top:12px;right:12px}}
-/* Light mode */
-body.light{
+/* Light mode vars */
+.theme-light{
   --bg:#f4f4f5;--bg-card:#ffffff;--bg-card2:#f0f0f2;--bg-card3:#e8e8eb;--bg-hover:#e4e4e7;--bg-input:#f8f8fa;
   --border:rgba(0,0,0,0.08);--border-mid:rgba(0,0,0,0.12);--border-hi:rgba(0,0,0,0.20);
   --t1:#111111;--t2:rgba(0,0,0,0.65);--t3:rgba(0,0,0,0.40);--t4:rgba(0,0,0,0.22);
 }
-body.light .gear-btn{background:#fff}
-body.light .month-select{background:#fff;color:#111}
-body.light .field-input,body.light .field-select{background:#f8f8fa;color:#111}
-body.light .settings-drawer{background:#fff}
-body.light .auth-screen-inner{background:#fff}
+@media(prefers-color-scheme:light){
+  body:not(.theme-dark){
+    --bg:#f4f4f5;--bg-card:#ffffff;--bg-card2:#f0f0f2;--bg-card3:#e8e8eb;--bg-hover:#e4e4e7;--bg-input:#f8f8fa;
+    --border:rgba(0,0,0,0.08);--border-mid:rgba(0,0,0,0.12);--border-hi:rgba(0,0,0,0.20);
+    --t1:#111111;--t2:rgba(0,0,0,0.65);--t3:rgba(0,0,0,0.40);--t4:rgba(0,0,0,0.22);
+  }
+}
 /* Font sizes */
-body.font-sm{font-size:13px}
-body.font-md{font-size:15px}
-body.font-lg{font-size:17px}
+body.font-sm{font-size:13px!important}
+body.font-sm .sc-val{font-size:19px!important}
+body.font-sm .ph-title{font-size:17px!important}
+body.font-md{font-size:15px!important}
+body.font-lg{font-size:18px!important}
+body.font-lg .sc-val{font-size:26px!important}
+body.font-lg .ph-title{font-size:23px!important}
+body.font-lg .nav-item{font-size:16px!important}
+body.font-lg .btn{font-size:16px!important}
 
+
+body.theme-dark{
+  --bg:#080808!important;--bg-card:#0f0f0f!important;--bg-card2:#161616!important;
+  --bg-card3:#1c1c1c!important;--bg-hover:#222!important;--bg-input:#1a1a1a!important;
+  --border:rgba(255,255,255,0.06)!important;--border-mid:rgba(255,255,255,0.10)!important;
+  --border-hi:rgba(255,255,255,0.18)!important;
+  --t1:#ffffff!important;--t2:rgba(255,255,255,0.65)!important;
+  --t3:rgba(255,255,255,0.35)!important;--t4:rgba(255,255,255,0.18)!important;
+}
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border-hi);border-radius:2px}
@@ -266,7 +283,7 @@ body.font-lg{font-size:17px}
   <div class="nav-item active" onclick="nav('dashboard',this)"><svg class="nav-ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div>
   <div class="nav-item" onclick="nav('spese',this)"><svg class="nav-ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>Spese</div>
   <div class="nav-item" onclick="nav('bilancio',this)"><svg class="nav-ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Bilancio</div>
-  <div class="nav-section">Impostazioni</div>
+  <div class="nav-section">Gestione</div>
   <div class="nav-item" onclick="nav('tenore',this)"><svg class="nav-ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Tenore di vita</div>
   <div class="nav-item" onclick="nav('risparmi',this)"><svg class="nav-ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Risparmi</div>
   <div class="nav-item" onclick="nav('quota',this)"><svg class="nav-ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>Quote mensili</div>
@@ -365,8 +382,8 @@ body.font-lg{font-size:17px}
   <button class="bntab active" id="bn-dashboard" onclick="nav('dashboard',null);setBnActive('dashboard')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</button>
   <button class="bntab" id="bn-spese" onclick="nav('spese',null);setBnActive('spese')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>Spese</button>
   <button class="bntab" id="bn-bilancio" onclick="nav('bilancio',null);setBnActive('bilancio')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Bilancio</button>
+  <button class="bntab" id="bn-tenore" onclick="nav('tenore',null);setBnActive('tenore')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Tenore</button>
   <button class="bntab" id="bn-risparmi" onclick="nav('risparmi',null);setBnActive('risparmi')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Risparmi</button>
-  <button class="bntab" id="bn-quota" onclick="nav('quota',null);setBnActive('quota')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>Quote</button>
 </nav>
 
 <script>
@@ -975,29 +992,32 @@ function addSpesa(){
 // ── SETTINGS ──────────────────────────────────────────────────────────────────
 function openSettings(){
   document.getElementById('settings-overlay').classList.add('open');
-  renderSettingsTenore();
   // Sync user name
   const user=firebase.auth().currentUser;
   const el=document.getElementById('settings-user-name');
   if(el&&user)el.textContent=user.displayName||user.email;
-  // Sync toggles
-  const isLight=document.body.classList.contains('light');
+  // Sync theme toggle
+  const theme=localStorage.getItem('theme')||'auto';
   const tl=document.getElementById('toggle-light');
-  if(tl){tl.classList.toggle('on',isLight);}
+  if(tl){const isLight=theme==='light'||(theme==='auto'&&window.matchMedia('(prefers-color-scheme: light)').matches);tl.classList.toggle('on',isLight);}
+  const lbl=document.getElementById('theme-label');
+  if(lbl)lbl.textContent=theme==='auto'?'Automatico':theme==='light'?'Chiara':'Scura';
+  // Sync font size
   const fs=localStorage.getItem('fontSize')||'md';
-  ['sm','md','lg'].forEach(s=>{
-    const b=document.getElementById('sz-'+s);
-    if(b)b.classList.toggle('active',s===fs);
-  });
+  ['sm','md','lg'].forEach(s=>{const b=document.getElementById('sz-'+s);if(b)b.classList.toggle('active',s===fs);});
+  // Render quote mensili
+  renderSettingsQuota();
 }
 function closeSettings(){document.getElementById('settings-overlay').classList.remove('open')}
 function closeSettingsOnBg(e){if(e.target===document.getElementById('settings-overlay'))closeSettings()}
 
 function toggleLight(){
-  const isLight=document.body.classList.toggle('light');
-  localStorage.setItem('lightMode',isLight?'1':'0');
-  const tl=document.getElementById('toggle-light');
-  if(tl)tl.classList.toggle('on',isLight);
+  const current=localStorage.getItem('theme')||'auto';
+  const next=current==='auto'?'light':current==='light'?'dark':'auto';
+  applyTheme(next);
+  // Update label in settings
+  const lbl=document.getElementById('theme-label');
+  if(lbl)lbl.textContent=next==='auto'?'Automatico':next==='light'?'Chiara':'Scura';
 }
 
 function setFontSize(s){
@@ -1008,6 +1028,64 @@ function setFontSize(s){
     const b=document.getElementById('sz-'+x);
     if(b)b.classList.toggle('active',x===s);
   });
+}
+
+function renderSettingsQuota(){
+  const tdv=tdvTot();
+  const el=document.getElementById('settings-quota-content');
+  if(!el)return;
+  let html='';
+  MESI.forEach((n,i)=>{
+    const q=getQuota(i,S.curY);
+    if(!q&&i<new Date().getMonth())return; // skip empty past months
+    const tot=q?((q.nic||0)+(q.chiara||0)):0;
+    const pN=tot>0?q.nic/tot:0.5,pC=1-pN;
+    const devN=tot>0?(tdv*pN).toFixed(0):'–';
+    const devC=tot>0?(tdv*pC).toFixed(0):'–';
+    const vNS=q?q.versato_nic_spese||0:0;
+    const vCS=q?q.versato_chiara_spese||0:0;
+    const rimN=tot>0?(tdv*pN-vNS).toFixed(0):'–';
+    const rimC=tot>0?(tdv*pC-vCS).toFixed(0):'–';
+    const isCurrentMonth=i===S.curM;
+    html+=`<div style="border:1px solid var(--border);border-radius:var(--rs);overflow:hidden;margin-bottom:8px">
+      <div style="background:var(--bg-card2);padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${isCurrentMonth?'var(--accent)':'var(--t3)'}">${n}</span>
+        ${!q?'<span style="font-size:10px;color:var(--t4)">nessun dato</span>':''}
+      </div>
+      ${q?`<div style="padding:10px 12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:12px">
+        <div style="color:var(--t3)"></div><div style="text-align:center;font-weight:700;color:var(--accent)">Nic</div><div style="text-align:center;font-weight:700;color:var(--purple)">Chiara</div>
+        <div style="color:var(--t3)">Deve</div><div style="text-align:center;font-weight:600">€${devN}</div><div style="text-align:center;font-weight:600">€${devC}</div>
+        <div style="color:var(--t3)">Versato</div>
+        <input style="font-family:var(--font);font-size:12px;font-weight:600;background:var(--bg-input);border:1px solid var(--border);border-radius:4px;padding:4px 6px;text-align:center;color:var(--t1);outline:none;width:100%" type="number" id="sqvsn-${i}" value="${vNS||''}" placeholder="0" oninput="sqLiveRim(${i})">
+        <input style="font-family:var(--font);font-size:12px;font-weight:600;background:var(--bg-input);border:1px solid var(--border);border-radius:4px;padding:4px 6px;text-align:center;color:var(--t1);outline:none;width:100%" type="number" id="sqvsc-${i}" value="${vCS||''}" placeholder="0" oninput="sqLiveRim(${i})">
+        <div style="color:var(--t3)">Rimane</div>
+        <div id="sqrn-${i}" style="text-align:center;font-weight:700;color:${parseFloat(rimN)<=0?'var(--green)':'var(--amber)'}">€${rimN}</div>
+        <div id="sqrc-${i}" style="text-align:center;font-weight:700;color:${parseFloat(rimC)<=0?'var(--green)':'var(--amber)'}">€${rimC}</div>
+      </div>
+      <div style="padding:0 12px 10px"><button class="btn btn-secondary btn-sm" style="width:100%" onclick="sqSaveVersato(${i})">Salva ${n}</button></div>`:''}
+    </div>`;
+  });
+  el.innerHTML=html||'<div class="empty">Imposta entrate in Quote mensili</div>';
+}
+
+function sqLiveRim(i){
+  const q=getQuota(i,S.curY);if(!q)return;
+  const tot=(q.nic||0)+(q.chiara||0);if(!tot)return;
+  const tdv=tdvTot(),pN=q.nic/tot;
+  const vn=parseFloat(document.getElementById('sqvsn-'+i).value)||0;
+  const vc=parseFloat(document.getElementById('sqvsc-'+i).value)||0;
+  const rn=tdv*pN-vn,rc=tdv*(1-pN)-vc;
+  const rne=document.getElementById('sqrn-'+i),rce=document.getElementById('sqrc-'+i);
+  if(rne){rne.textContent='€'+rn.toFixed(0);rne.style.color=rn<=0?'var(--green)':'var(--amber)';}
+  if(rce){rce.textContent='€'+rc.toFixed(0);rce.style.color=rc<=0?'var(--green)':'var(--amber)';}
+}
+
+function sqSaveVersato(i){
+  const vn=parseFloat(document.getElementById('sqvsn-'+i).value)||0;
+  const vc=parseFloat(document.getElementById('sqvsc-'+i).value)||0;
+  let q=getQuota(i,S.curY);if(!q){showToast('Salva prima le entrate in Quote mensili');return}
+  q.versato_nic_spese=vn;q.versato_chiara_spese=vc;
+  save();showToast(MESI[i]+' salvato ✓');
 }
 
 function renderSettingsTenore(){
@@ -1049,11 +1127,34 @@ function saveSettingsTenore(){
 
 // Apply saved preferences on load
 function applyPreferences(){
-  const lm=localStorage.getItem('lightMode');
-  if(lm==='1'){document.body.classList.add('light');const tl=document.getElementById('toggle-light');if(tl)tl.classList.add('on');}
+  // Theme: auto (follows device) / forced light / forced dark
+  const theme=localStorage.getItem('theme')||'auto';
+  applyTheme(theme);
   const fs=localStorage.getItem('fontSize')||'md';
   document.body.classList.add('font-'+fs);
 }
+
+function applyTheme(theme){
+  document.body.classList.remove('theme-light','theme-dark');
+  if(theme==='light')document.body.classList.add('theme-light');
+  if(theme==='dark')document.body.classList.add('theme-dark');
+  localStorage.setItem('theme',theme);
+  // Update toggle label
+  const tl=document.getElementById('toggle-light');
+  if(tl){
+    const isLight=theme==='light'||(theme==='auto'&&window.matchMedia('(prefers-color-scheme: light)').matches);
+    tl.classList.toggle('on',isLight);
+  }
+}
+
+// Listen for system theme changes
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{
+  if(localStorage.getItem('theme')==='auto'){
+    const tl=document.getElementById('toggle-light');
+    if(tl)tl.classList.toggle('on',e.matches);
+  }
+});
+
 applyPreferences();
 
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
@@ -1101,7 +1202,7 @@ auth.onAuthStateChanged(user=>{
       <div class="settings-section">
         <div class="settings-section-title">Aspetto</div>
         <div class="settings-row">
-          <div><div class="settings-label">Modalità chiara</div><div class="settings-sublabel">Tema light / dark</div></div>
+          <div><div class="settings-label">Tema</div><div class="settings-sublabel" id="theme-label">Automatico</div></div>
           <div class="toggle" id="toggle-light" onclick="toggleLight()"></div>
         </div>
         <div class="settings-row">
@@ -1115,13 +1216,8 @@ auth.onAuthStateChanged(user=>{
       </div>
 
       <div class="settings-section">
-        <div class="settings-section-title">Tenore di vita</div>
-        <div id="settings-tenore-editor"></div>
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:13px;color:var(--t3)">Totale mensile</span>
-          <span style="font-size:16px;font-weight:700" id="settings-tdv-tot">–</span>
-        </div>
-        <button class="btn btn-primary btn-sm" style="width:100%;margin-top:12px" onclick="saveSettingsTenore()">Salva tenore</button>
+        <div class="settings-section-title">Quote mensili</div>
+        <div id="settings-quota-content"></div>
       </div>
 
       <div class="settings-section">
