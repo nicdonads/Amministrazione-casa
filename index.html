@@ -52,7 +52,7 @@
   --shadow-lg:0 4px 16px rgba(0,0,0,0.6);
 }
 
-body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;font-size:14px}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;font-size:15px}
 
 /* ── SHELL ── */
 .shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
@@ -78,7 +78,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 .nav-item{
   display:flex;align-items:center;gap:10px;
   padding:8px 18px;
-  font-size:13px;font-weight:500;
+  font-size:14px;font-weight:500;
   color:var(--t3);
   cursor:pointer;
   border-left:2px solid transparent;
@@ -100,7 +100,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
   margin-top:auto;
   padding:14px 18px;
   border-top:1px solid var(--border);
-  font-size:11px;color:var(--t4);
+  font-size:12px;color:var(--t4);
   line-height:1.6;
 }
 
@@ -114,23 +114,19 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 .ph-sub{font-size:12px;color:var(--t3);margin-top:4px;font-weight:400}
 
 /* ── MONTH TABS ── */
-.mtabs{
-  display:flex;gap:2px;
-  background:var(--bg-card2);
-  border:1px solid var(--border);
-  border-radius:var(--rs);
-  padding:3px;
-  flex-wrap:wrap;
-  flex-shrink:0;
+.mtabs{flex-shrink:0}
+.month-select{
+  font-family:var(--font);font-size:14px;font-weight:600;
+  background:var(--bg-card2);border:1px solid var(--border-mid);
+  border-radius:var(--rs);padding:9px 36px 9px 14px;
+  color:var(--t1);cursor:pointer;outline:none;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  transition:border-color .15s;
 }
-.mtab{
-  font-family:var(--font);font-size:11px;font-weight:600;
-  padding:5px 10px;border-radius:var(--rss);border:none;
-  background:transparent;color:var(--t3);cursor:pointer;
-  transition:all .12s;letter-spacing:.02em;
-}
-.mtab:hover{color:var(--t2);background:rgba(255,255,255,0.05)}
-.mtab.active{background:var(--accent);color:#fff;box-shadow:0 1px 4px rgba(59,130,246,.4)}
+.month-select:focus{border-color:var(--accent)}
+.month-select option{background:#1a1a1a;font-size:14px}
 
 /* ── STAT CARDS ── */
 .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
@@ -155,7 +151,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 .sc.purple::after{background:var(--purple)}
 
 .sc-label{
-  font-size:10px;font-weight:700;letter-spacing:.08em;
+  font-size:11px;font-weight:700;letter-spacing:.08em;
   text-transform:uppercase;color:var(--t3);
   margin-bottom:10px;
 }
@@ -163,7 +159,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
   font-size:22px;font-weight:700;letter-spacing:-.6px;
   line-height:1;color:var(--t1);
 }
-.sc-meta{font-size:11px;color:var(--t3);margin-top:6px;font-weight:400}
+.sc-meta{font-size:12px;color:var(--t3);margin-top:6px;font-weight:400}
 
 /* ── GRID ── */
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
@@ -178,7 +174,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 }
 .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .ct{
-  font-size:10px;font-weight:700;letter-spacing:.08em;
+  font-size:11px;font-weight:700;letter-spacing:.08em;
   text-transform:uppercase;color:var(--t3);
 }
 .ca{font-size:12px;color:var(--accent);cursor:pointer;font-weight:600;transition:opacity .12s}
@@ -199,10 +195,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
   display:flex;align-items:center;justify-content:center;
   font-size:14px;flex-shrink:0;
 }
-.ename{font-size:13px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ecat{font-size:11px;color:var(--t3);margin-top:1px}
-.eamt{font-size:13px;font-weight:700;letter-spacing:-.3px;text-align:right;color:var(--t1)}
-.edate{font-size:10px;color:var(--t4);text-align:right;margin-top:2px}
+.ename{font-size:14px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecat{font-size:12px;color:var(--t3);margin-top:1px}
+.eamt{font-size:14px;font-weight:700;letter-spacing:-.3px;text-align:right;color:var(--t1)}
+.edate{font-size:11px;color:var(--t4);text-align:right;margin-top:2px}
 
 /* ── DIVIDER ── */
 .divider{height:1px;background:var(--border);margin:14px 0}
@@ -215,9 +211,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
   padding:7px 0;border-bottom:1px solid var(--border);
 }
 .dleg-item:last-child{border-bottom:none}
-.dleg-l{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--t2)}
+.dleg-l{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2)}
 .dleg-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
-.dleg-pct{font-size:11px;color:var(--t3);font-weight:500}
+.dleg-pct{font-size:12px;color:var(--t3);font-weight:500}
 
 /* ── BAR CHART ── */
 .barchart{display:flex;align-items:flex-end;gap:6px;height:80px;padding-top:4px}
@@ -274,13 +270,13 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 .tdv-row.drag-over{border-top:2px solid var(--accent)}
 .drag-handle{color:var(--t4);font-size:13px;cursor:grab;flex-shrink:0;user-select:none;padding:0 3px}
 .tdv-lbl-in{
-  font-family:var(--font);font-size:13px;color:var(--t2);
+  font-family:var(--font);font-size:14px;color:var(--t2);
   background:transparent;border:none;outline:none;flex:1;padding:0 4px;
 }
 .tdv-lbl-in:focus{color:var(--t1)}
 .tdv-lbl-in::placeholder{color:var(--t4)}
 .tdv-val-in{
-  font-family:var(--font);font-size:13px;font-weight:700;color:var(--t1);
+  font-family:var(--font);font-size:14px;font-weight:700;color:var(--t1);
   background:var(--bg-input);border:1px solid var(--border);
   border-radius:var(--rss);padding:5px 10px;width:88px;text-align:right;outline:none;
   transition:border-color .15s;
@@ -341,7 +337,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
   background:var(--bg-input);
   border:1px solid var(--border-mid);
   border-radius:var(--rs);
-  padding:9px 12px;font-size:13px;color:var(--t1);
+  padding:10px 13px;font-size:14px;color:var(--t1);
   outline:none;transition:border-color .15s;
   -webkit-appearance:none;
 }
@@ -353,8 +349,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 
 /* ── BUTTONS ── */
 .btn{
-  font-family:var(--font);font-size:13px;font-weight:600;
-  padding:10px 18px;border-radius:var(--rs);border:none;
+  font-family:var(--font);font-size:14px;font-weight:600;
+  padding:11px 20px;border-radius:var(--rs);border:none;
   cursor:pointer;transition:all .12s;
 }
 .btn-primary{background:var(--accent);color:#fff}
@@ -364,7 +360,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
   border:1px solid var(--border-mid);
 }
 .btn-secondary:hover{color:var(--t1);border-color:var(--border-hi)}
-.btn-sm{font-size:11px;padding:7px 13px;border-radius:var(--rss)}
+.btn-sm{font-size:12px;padding:8px 14px;border-radius:var(--rss)}
 .btn-ghost{background:none;border:none;font-family:var(--font);cursor:pointer;transition:color .12s}
 
 /* ── BILANCIO TABLE ── */
@@ -407,7 +403,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
   font-size:10px;font-weight:700;letter-spacing:.07em;
   text-transform:uppercase;color:var(--t3);margin-bottom:6px;
 }
-.fondo-stat-val{font-size:17px;font-weight:700;letter-spacing:-.3px;color:var(--t1)}
+.fondo-stat-val{font-size:18px;font-weight:700;letter-spacing:-.3px;color:var(--t1)}
 .fondo-prog-track{height:5px;background:var(--bg-hover);border-radius:3px;overflow:hidden;margin-bottom:16px}
 .fondo-prog-fill{height:100%;border-radius:3px;background:var(--green);transition:width .5s ease}
 
@@ -427,7 +423,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 }
 .vers-row:hover{background:var(--bg-hover)}
 .vers-who{
-  font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;
   letter-spacing:.04em;flex-shrink:0;
 }
 .vers-nic{background:rgba(59,130,246,0.15);color:var(--accent)}
@@ -541,12 +537,12 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
   .bntab{
     flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:3px;padding:9px 2px 11px;cursor:pointer;
-    font-size:9px;font-weight:700;color:var(--t4);
+    font-size:10px;font-weight:700;color:var(--t4);
     border:none;background:none;font-family:var(--font);
     transition:color .12s;letter-spacing:.04em;text-transform:uppercase;
     border-top:2px solid transparent;
   }
-  .bntab svg{width:18px;height:18px}
+  .bntab svg{width:20px;height:20px}
   .bntab.active{color:var(--accent);border-top-color:var(--accent)}
   .fab{bottom:76px}
   .toast{bottom:128px}
@@ -558,7 +554,20 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 </style>
 </head>
 <body>
-<div class="shell">
+<!-- AUTH SCREEN -->
+<div id="auth-screen" style="display:none;position:fixed;inset:0;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:999">
+  <div style="text-align:center">
+    <div style="font-size:22px;font-weight:700;letter-spacing:-.4px;margin-bottom:6px">Casa 2026</div>
+    <div style="font-size:14px;color:var(--t3)">Budget familiare · Nic & Chiara</div>
+  </div>
+  <button onclick="signInGoogle()" style="font-family:var(--font);font-size:14px;font-weight:600;background:#fff;color:#1a1a1a;border:none;border-radius:10px;padding:13px 24px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 2px 12px rgba(0,0,0,0.5)">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+    Accedi con Google
+  </button>
+  <div style="font-size:12px;color:var(--t4)">Solo Nic e Chiara possono accedere</div>
+</div>
+
+<div id="app-shell" class="shell" style="display:none">
 <nav class="sidebar">
   <div class="logo">
     <div class="logo-name">Casa 2026</div>
@@ -591,6 +600,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
     Quote mensili
   </div>
   <div class="sidebar-foot" id="foot-saldo">Nessun dato</div>
+  <div style="padding:6px 18px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <span id="auth-user" style="font-size:11px;color:var(--t4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+    <button onclick="signOutUser()" style="font-family:var(--font);font-size:11px;color:var(--t3);background:none;border:1px solid var(--border);border-radius:4px;padding:3px 8px;cursor:pointer;flex-shrink:0;transition:color .12s" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--t3)'">Esci</button>
+  </div>
+  <div style="padding:8px 18px;font-size:10px;font-weight:600;letter-spacing:.05em;color:var(--t4);display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block"></span><span id="sync-badge">Live</span></div>
 </nav>
 <main class="main">
 
@@ -665,6 +679,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 </main>
 </div>
 
+</div><!-- /app-shell -->
 <button class="fab" onclick="openModal()">+</button>
 
 <div class="overlay" id="overlay" onclick="bgClose(event)">
@@ -704,7 +719,112 @@ body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:100
 
 <div class="toast" id="toast"></div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDrUBz19zJRXuPI1kj0taAYVPkrjFmtgc0",
+  authDomain: "amministrazione-casa.firebaseapp.com",
+  projectId: "amministrazione-casa",
+  storageBucket: "amministrazione-casa.firebasestorage.app",
+  messagingSenderId: "688262228965",
+  appId: "1:688262228965:web:274c171b6e9f94a4f65d0c"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp);
+const auth = getAuth(firebaseApp);
+const provider = new GoogleAuthProvider();
+const DOC_REF = doc(db, "budget", "casa2026");
+
+// ALLOWED EMAILS — solo Nic e Chiara
+const ALLOWED = ["nicdonads@gmail.com"]; // aggiungi email di Chiara
+
+// ── SYNC ─────────────────────────────────────────────────────────────────────
+let _saving = false;
+let _lastRemote = null;
+
+async function syncToFirebase() {
+  if (_saving) return;
+  _saving = true;
+  try {
+    const payload = {
+      tenore: S.tenore,
+      spese: S.spese,
+      quote: S.quote,
+      risparmi: S.risparmi,
+      updatedAt: Date.now()
+    };
+    await setDoc(DOC_REF, payload);
+    _lastRemote = payload.updatedAt;
+  } catch(e) {
+    console.error("Firebase save error:", e);
+    showToast("Errore salvataggio cloud");
+  }
+  _saving = false;
+}
+
+function startRealtimeSync() {
+  onSnapshot(DOC_REF, (snap) => {
+    if (!snap.exists()) return;
+    const data = snap.data();
+    // Ignore if we just saved this ourselves
+    if (data.updatedAt === _lastRemote) return;
+    // Update state from remote
+    if (data.tenore) S.tenore = data.tenore;
+    if (data.spese) S.spese = data.spese;
+    if (data.quote) S.quote = data.quote;
+    if (data.risparmi) S.risparmi = data.risparmi;
+    // Also persist locally
+    LS.set('tdv2026', S.tenore);
+    LS.set('spese2026', S.spese);
+    LS.set('quote2026', S.quote);
+    LS.set('risp2026', S.risparmi);
+    // Re-render active view
+    const av = document.querySelector('.view.active');
+    if (av) {
+      const id = av.id.replace('view-', '');
+      if (id === 'dashboard') renderDash();
+      if (id === 'spese') renderSpese();
+      if (id === 'bilancio') renderBilancio();
+      if (id === 'tenore') renderTenore();
+      if (id === 'quota') renderQuota();
+      if (id === 'risparmi') renderRisparmi();
+    }
+    showSyncBadge();
+  });
+}
+
+function showSyncBadge() {
+  const el = document.getElementById('sync-badge');
+  if (!el) return;
+  el.textContent = "Sincronizzato";
+  el.style.color = "var(--green)";
+  setTimeout(() => { el.textContent = "Live"; el.style.color = "var(--t4)"; }, 2000);
+}
+
+async function loadInitial() {
+  try {
+    const snap = await getDoc(DOC_REF);
+    if (snap.exists()) {
+      const data = snap.data();
+      if (data.tenore) S.tenore = data.tenore;
+      if (data.spese) S.spese = data.spese;
+      if (data.quote) S.quote = data.quote;
+      if (data.risparmi) S.risparmi = data.risparmi;
+      LS.set('tdv2026', S.tenore);
+      LS.set('spese2026', S.spese);
+      LS.set('quote2026', S.quote);
+      LS.set('risp2026', S.risparmi);
+    }
+  } catch(e) {
+    console.warn("Firebase load failed, using local data:", e);
+  }
+}
+
+
 const LS={
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
@@ -753,6 +873,7 @@ function save(){
   LS.set('quote2026', S.quote);
   LS.set('risp2026', S.risparmi);
   LS.set('curM2026', S.curM);
+  syncToFirebase();
 }
 
 function fmt(n,d=0){
@@ -775,7 +896,7 @@ function nav(id,el){
   const el=document.getElementById('bn-'+id);
   if(el)el.classList.add('active');
 }
-renderDash();
+
   if(id==='spese')renderSpese();
   if(id==='bilancio')renderBilancio();
   if(id==='tenore')renderTenore();
@@ -784,14 +905,19 @@ renderDash();
 }
 
 function buildMtabs(cid,cb){
-  const el=document.getElementById(cid);el.innerHTML='';
+  const el=document.getElementById(cid);
+  const sel=document.createElement('select');
+  sel.className='month-select';
   MESI.forEach((n,i)=>{
-    const b=document.createElement('button');
-    b.className='mtab'+(i===S.curM?' active':'');
-    b.textContent=MS[i];
-    b.onclick=()=>{S.curM=i;save();document.querySelectorAll('#'+cid+' .mtab').forEach(x=>x.classList.remove('active'));b.classList.add('active');cb(i)};
-    el.appendChild(b);
+    const opt=document.createElement('option');
+    opt.value=i;
+    opt.textContent=n+' 2026';
+    if(i===S.curM)opt.selected=true;
+    sel.appendChild(opt);
   });
+  sel.onchange=()=>{S.curM=parseInt(sel.value);save();cb(parseInt(sel.value))};
+  el.innerHTML='';
+  el.appendChild(sel);
 }
 
 function renderDash(){
@@ -1151,7 +1277,7 @@ function saveVersatoSpese(i){
   save();renderQuota();
   // Aggiorna dashboard se attiva
   const av=document.querySelector('.view.active');
-  if(av&&av.id==='view-dashboard')renderDash();
+  if(av&&av.id==='view-dashboard')
   showToast('Versato aggiornato ✓');
 }
 
@@ -1213,7 +1339,7 @@ function addSpesa(){
   document.getElementById('m-desc').value='';
   const av=document.querySelector('.view.active');
   if(av&&av.id==='view-spese')renderSpese();
-  if(av&&av.id==='view-dashboard')renderDash();
+  if(av&&av.id==='view-dashboard')
   showToast('Spesa aggiunta ✓');
 }
 
@@ -1435,8 +1561,10 @@ function showToast(msg){
   setTimeout(()=>t.classList.remove('show'),2600);
 }
 
-renderDash();
+
+
 </script>
+
 <nav class="bottomnav" id="bottomnav">
   <button class="bntab active" id="bn-dashboard" onclick="nav('dashboard',null);setBnActive('dashboard')">
     <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
