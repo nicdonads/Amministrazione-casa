@@ -887,16 +887,18 @@ function getQuota(m,a){return S.quote.find(q=>q.mese===m&&q.anno===a)||null}
 function speseTot(sp){return sp.filter(s=>s.cat!=='risparmio').reduce((a,s)=>a+(s.importo||0),0)}
 function rispTot(sp){return sp.filter(s=>s.cat==='risparmio').reduce((a,s)=>a+(s.importo||0),0)}
 
-function nav(id,el){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById('view-'+id).classList.add('active');
-  if(el){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));el.classList.add('active')}
-  if(id==='dashboard')function setBnActive(id){
+function setBnActive(id){
   document.querySelectorAll('.bntab').forEach(b=>b.classList.remove('active'));
   const el=document.getElementById('bn-'+id);
   if(el)el.classList.add('active');
 }
 
+function nav(id,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  if(el){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));el.classList.add('active')}
+  setBnActive(id);
+  if(id==='dashboard')renderDash();
   if(id==='spese')renderSpese();
   if(id==='bilancio')renderBilancio();
   if(id==='tenore')renderTenore();
@@ -1562,6 +1564,41 @@ function showToast(msg){
 }
 
 
+
+
+// Expose to global scope
+window.addFondo = typeof addFondo !== "undefined" ? addFondo : function(){};
+window.addSec = typeof addSec !== "undefined" ? addSec : function(){};
+window.addSpesa = typeof addSpesa !== "undefined" ? addSpesa : function(){};
+window.addSpesaFondo = typeof addSpesaFondo !== "undefined" ? addSpesaFondo : function(){};
+window.addTRow = typeof addTRow !== "undefined" ? addTRow : function(){};
+window.addVers = typeof addVers !== "undefined" ? addVers : function(){};
+window.bgClose = typeof bgClose !== "undefined" ? bgClose : function(){};
+window.calcQ = typeof calcQ !== "undefined" ? calcQ : function(){};
+window.closeModal = typeof closeModal !== "undefined" ? closeModal : function(){};
+window.delFondo = typeof delFondo !== "undefined" ? delFondo : function(){};
+window.delSpesa = typeof delSpesa !== "undefined" ? delSpesa : function(){};
+window.delSpesaFondo = typeof delSpesaFondo !== "undefined" ? delSpesaFondo : function(){};
+window.delTRow = typeof delTRow !== "undefined" ? delTRow : function(){};
+window.delVers = typeof delVers !== "undefined" ? delVers : function(){};
+window.liveRim = typeof liveRim !== "undefined" ? liveRim : function(){};
+window.liveRimFondo = typeof liveRimFondo !== "undefined" ? liveRimFondo : function(){};
+window.nav = typeof nav !== "undefined" ? nav : function(){};
+window.openModal = typeof openModal !== "undefined" ? openModal : function(){};
+window.renameSection = typeof renameSection !== "undefined" ? renameSection : function(){};
+window.saveQ = typeof saveQ !== "undefined" ? saveQ : function(){};
+window.saveTenore = typeof saveTenore !== "undefined" ? saveTenore : function(){};
+window.saveVersatoFondo = typeof saveVersatoFondo !== "undefined" ? saveVersatoFondo : function(){};
+window.saveVersatoSpese = typeof saveVersatoSpese !== "undefined" ? saveVersatoSpese : function(){};
+window.scrollToFondo = typeof scrollToFondo !== "undefined" ? scrollToFondo : function(){};
+window.setBnActive = typeof setBnActive !== "undefined" ? setBnActive : function(){};
+window.tdvDragOver = typeof tdvDragOver !== "undefined" ? tdvDragOver : function(){};
+window.tdvDragStart = typeof tdvDragStart !== "undefined" ? tdvDragStart : function(){};
+window.tdvDrop = typeof tdvDrop !== "undefined" ? tdvDrop : function(){};
+window.updFondoMesi = typeof updFondoMesi !== "undefined" ? updFondoMesi : function(){};
+window.updFondoNome = typeof updFondoNome !== "undefined" ? updFondoNome : function(){};
+window.updTLbl = typeof updTLbl !== "undefined" ? updTLbl : function(){};
+window.updTVal = typeof updTVal !== "undefined" ? updTVal : function(){};
 
 </script>
 
